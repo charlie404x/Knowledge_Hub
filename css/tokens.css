@@ -1,0 +1,73 @@
+/* VOICE   biblioteca universitaria digital: serena, precisa, con curiosidad intelectual
+   IDEA    un atlas del conocimiento: cada área es un nodo de una constelación conectada
+   PICTURE mapa interactivo de las 17 áreas y sus vínculos en el hero
+   COLOUR  blanco / gris muy claro, azul eléctrico dominante, violeta y celeste como acentos por área; noche azul marino
+   TYPE    Manrope (títulos) + Inter (texto)
+   LAYOUT  hero en dos columnas que se apilan bajo 900px; bandas a todo el ancho, contenido hasta 1240px */
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-2: #f5f7fc;
+  --surface: #ffffff;
+  --surface-2: #f8f9fd;
+  --line: #e4e8f2;
+  --line-2: #d3d9e8;
+  --ink: #0a1024;
+  --ink-2: #3f4763;
+  --ink-3: #626a85;
+  --brand: #2350ff;
+  --brand-2: #1a3fe0;
+  --brand-ink: #ffffff;
+  --brand-soft: #edf1ff;
+  --violet: #6d3df5;
+  --violet-soft: #f2edff;
+  --sky: #0a8fc9;
+  --sky-soft: #e6f6fd;
+  --ok: #0c8a52;
+  --ok-soft: #e5f6ee;
+  --bad: #c62a3c;
+  --bad-soft: #fdecee;
+  --mark: #fff1a8;
+  --shadow: 0 1px 2px rgba(10, 16, 36, .05), 0 6px 20px -8px rgba(10, 16, 36, .12);
+  --shadow-lg: 0 2px 6px rgba(10, 16, 36, .06), 0 20px 44px -16px rgba(20, 40, 120, .22);
+  --glass: rgba(255, 255, 255, .82);
+  --r: 16px;
+  --r-sm: 10px;
+  --f-display: 'Manrope', 'Inter', system-ui, sans-serif;
+  --f-text: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #060a17;
+  --bg-2: #0a1022;
+  --surface: #0d1429;
+  --surface-2: #111a33;
+  --line: #1b2544;
+  --line-2: #2a3660;
+  --ink: #edf0fa;
+  --ink-2: #b7bfd8;
+  --ink-3: #8b94b3;
+  --brand: #5d80ff;
+  --brand-2: #7896ff;
+  --brand-ink: #060a17;
+  --brand-soft: #131d44;
+  --violet: #a184ff;
+  --violet-soft: #1c1640;
+  --sky: #45c3f2;
+  --sky-soft: #0c2435;
+  --ok: #3fcf8e;
+  --ok-soft: #0d2a1e;
+  --bad: #ff6b7d;
+  --bad-soft: #2e121a;
+  --mark: #5a4a00;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -10px rgba(0, 0, 0, .6);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, .4), 0 24px 48px -18px rgba(0, 0, 0, .7);
+  --glass: rgba(6, 10, 23, .8);
+}
+
+[data-tone="blue"] { --tone: var(--brand); --tone-soft: var(--brand-soft); }
+[data-tone="violet"] { --tone: var(--violet); --tone-soft: var(--violet-soft); }
+[data-tone="sky"] { --tone: var(--sky); --tone-soft: var(--sky-soft); }

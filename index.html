@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Hub</title>
+<meta name="description" content="Knowledge Hub: biblioteca digital de conocimiento multidisciplinario. El conocimiento no tiene límites. Explora, aprende y conecta ideas.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#060a17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+<script>
+  // Aplica el tema guardado antes de pintar para evitar parpadeos.
+  try {
+    var s = JSON.parse(localStorage.getItem('knowledge-hub:v1') || 'null');
+    var t = (s && s.theme) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = t;
+  } catch (e) { /* sin almacenamiento */ }
+</script>
+</head>
+<body>
+<button class="skip" type="button" onclick="document.querySelector('#app h1')?.focus()">Saltar al contenido</button>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="#inicio" aria-label="Knowledge Hub, ir al inicio">
+      <img class="logo-mark" src="assets/icon-96.png" width="38" height="38" alt="">
+      <span>Knowledge<b>Hub</b></span>
+    </a>
+    <nav class="mainnav" id="mainnav" aria-label="Principal">
+      <a href="#inicio" data-nav="home">Inicio</a>
+      <a href="#explorar" data-nav="subjects">Explorar asignaturas</a>
+      <a href="#areas" data-nav="areas">Áreas de conocimiento</a>
+      <a href="#mi-aprendizaje" data-nav="learning">Mi aprendizaje<span class="nav-badge" id="route-badge" hidden title="Temas pendientes en tu ruta"></span></a>
+      <a href="#recursos" data-nav="resources">Recursos</a>
+    </nav>
+    <form class="sbox top" role="search" data-sbox="top-search" autocomplete="off">
+      <label for="top-search" class="sr-only">Buscar en Knowledge Hub</label>
+      <i data-lucide="search" class="ic sbox-ic" aria-hidden="true"></i>
+      <input id="top-search" type="search" placeholder="Buscar" role="combobox" aria-expanded="false" aria-controls="top-search-list" aria-autocomplete="list" enterkeyhint="search">
+      <kbd aria-hidden="true">/</kbd>
+      <ul class="sbox-list" id="top-search-list" role="listbox" hidden></ul>
+    </form>
+    <div class="top-actions">
+      <button class="btn icon-btn" id="theme-btn" data-action="theme" aria-label="Cambiar tema"><i data-lucide="moon" class="ic only-light" aria-hidden="true"></i><i data-lucide="sun" class="ic only-dark" aria-hidden="true"></i></button>
+      <a class="avatar" id="avatar" href="#perfil" data-nav="profile" aria-label="Perfil del usuario"></a>
+      <button class="btn icon-btn menu-btn" id="menu-btn" data-action="menu" aria-expanded="false" aria-controls="mainnav" aria-label="Abrir menú"><i data-lucide="menu" class="ic" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="app" tabindex="-1">
+  <div class="boot"><p>Cargando Knowledge Hub…</p></div>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="foot-logo" href="#inicio" aria-label="Knowledge Hub, ir al inicio"><img src="assets/logo.webp" width="640" height="592" alt="Knowledge Hub: Explora, Aprende, Conecta"></a>
+      <p class="motto">El conocimiento no tiene límites. Explora, aprende y conecta ideas.</p>
+    </div>
+    <nav aria-label="Explorar"><h2>Explorar</h2><a href="#explorar">Asignaturas</a><a href="#areas">Áreas de conocimiento</a><a href="#recursos">Recursos</a><a href="#buscar">Buscar</a></nav>
+    <nav aria-label="Mi espacio"><h2>Mi espacio</h2><a href="#mi-aprendizaje">Panel personal</a><a href="#perfil">Perfil y datos</a></nav>
+    <div class="foot-src"><h2>Fuentes del catálogo</h2><p>Áreas 01 a 09: documento ASIGNATURAS.docx, con todos sus temas. Áreas 10 a 17: contenido complementario de Knowledge Hub.</p></div>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="dialog-host" class="dialog-host" hidden></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
